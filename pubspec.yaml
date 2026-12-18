@@ -1,6 +1,6 @@
 name: convert_simple_3d
 description: A project for converting between simple_3d objects and other 3d formats.
-version: 0.0.10
+version: 0.0.11
 repository: https://github.com/MasahideMori-SimpleAppli/convert_simple_3d
 
 environment:
@@ -16,4 +16,4 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   simple_lint: ^2.0.0
-  simple_3d_renderer: ^23.0.1
+  simple_3d_renderer: ^24.0.1

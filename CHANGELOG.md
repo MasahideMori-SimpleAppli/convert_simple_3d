@@ -1,3 +1,8 @@
+## 0.0.11 - 2026-12-18
+
+* Replaced deprecated `package:flutter/material.dart` imports (deprecated in Flutter v3.47.0-0.0.pre) with `package:flutter/foundation.dart` and `package:flutter/widgets.dart` to resolve static analysis issues without adding new dependencies.
+* Updated the example app to use `package:flutter/widgets.dart` and updated `simple_3d_renderer` in `dev_dependencies` to `^24.0.1`.
+
 ## 0.0.10
 
 * Adjustments following updates in the base library (no significant behavior changes).

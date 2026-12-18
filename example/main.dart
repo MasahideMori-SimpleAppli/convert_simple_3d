@@ -1,5 +1,5 @@
 import 'package:convert_simple_3d/convert_simple_3d.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:simple_3d/simple_3d.dart';
 import 'package:simple_3d_renderer/simple_3d_renderer.dart';
 
@@ -45,44 +45,42 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_isLoaded) {
-      return MaterialApp(
-          title: 'Convert test',
-          home: Scaffold(
-              appBar: AppBar(
-                backgroundColor: const Color.fromARGB(255, 0, 255, 0),
+    return WidgetsApp(
+      title: 'Convert test',
+      color: const Color.fromARGB(255, 0, 255, 0),
+      builder: (BuildContext context, Widget? child) {
+        if (!_isLoaded) {
+          return ColoredBox(
+            color: const Color.fromARGB(255, 33, 33, 33),
+            child: Container(),
+          );
+        } else {
+          final MediaQueryData mediaQuery = MediaQuery.of(context);
+          final double width = mediaQuery.size.width;
+          final double height = mediaQuery.size.height -
+              mediaQuery.padding.top -
+              mediaQuery.padding.bottom;
+          return ColoredBox(
+            color: const Color.fromARGB(255, 0, 0, 0),
+            child: SafeArea(
+              child: Column(
+                children: [
+                  Sp3dRenderer(
+                    Size(width, height),
+                    Sp3dV2D(width / 2, height / 2),
+                    _world,
+                    Sp3dCamera(Sp3dV3D(0, 0, 3000), 6000, isAllDrawn: true),
+                    Sp3dLight(Sp3dV3D(0, 0, -1), syncCam: true),
+                    allowUserWorldRotation: true,
+                    checkTouchObj: true,
+                    vn: _vn,
+                  )
+                ],
               ),
-              backgroundColor: const Color.fromARGB(255, 33, 33, 33),
-              body: Container()));
-    } else {
-      final double width = MediaQuery.of(context).size.width;
-      final double height = MediaQuery.of(context).size.height -
-          MediaQuery.of(context).padding.top -
-          kBottomNavigationBarHeight -
-          kToolbarHeight;
-      return MaterialApp(
-        title: 'Convert test',
-        home: Scaffold(
-          appBar: AppBar(
-            backgroundColor: const Color.fromARGB(255, 0, 255, 0),
-          ),
-          backgroundColor: const Color.fromARGB(255, 0, 0, 0),
-          body: Column(
-            children: [
-              Sp3dRenderer(
-                Size(width, height),
-                Sp3dV2D(width / 2, height / 2),
-                _world,
-                Sp3dCamera(Sp3dV3D(0, 0, 3000), 6000, isAllDrawn: true),
-                Sp3dLight(Sp3dV3D(0, 0, -1), syncCam: true),
-                allowUserWorldRotation: true,
-                checkTouchObj: true,
-                vn: _vn,
-              )
-            ],
-          ),
-        ),
-      );
-    }
+            ),
+          );
+        }
+      },
+    );
   }
 }

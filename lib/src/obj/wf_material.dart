@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:simple_3d/simple_3d.dart';
 import 'package:convert_simple_3d/convert_simple_3d.dart';
@@ -166,7 +166,8 @@ class WFMaterial {
           textureIndexes += "_$resumedIndex";
         }
       }
-      r.add(Sp3dMaterial(kd ?? Colors.black, true, 0, kd ?? Colors.black,
+      r.add(Sp3dMaterial(
+          kd ?? const Color(0xFF000000), true, 0, kd ?? const Color(0xFF000000),
           imageIndex: imageIndex,
           textureCoordinates: image != null ? offsets : null,
           name: name,
